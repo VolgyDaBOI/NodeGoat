@@ -19,7 +19,8 @@ function MemosHandler(db) {
     this.countMemos = (req, res, next) => {
         memosDAO.getAllMemos((err, docs) => {
             if (err) return next(err);
-            return res.json({ count: docs.length });
+            const max = Math.min(Math.max(parseInt(req.query.max, 10) || 0, 0), 1000);
+            return res.json({ count: max > 0 ? Math.min(docs.length, max) : docs.length });
         });
     };
 
