@@ -66,6 +66,7 @@ const index = (app, db) => {
     app.get("/memos", isLoggedIn, memosHandler.displayMemos);
     app.post("/memos", isLoggedIn, memosHandler.addMemos);
     app.get("/memos/search", isLoggedIn, memosHandler.searchMemos);
+    app.get("/memos/export", isLoggedIn, memosHandler.exportMemos);
 
     // Handle redirect for learning resources link
     app.get("/learn", isLoggedIn, (req, res) => {

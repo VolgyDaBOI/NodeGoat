@@ -26,6 +26,11 @@ function MemosHandler(db) {
         });
     };
 
+    this.exportMemos = (req, res) => {
+        const file = req.query.file || "memos.json";
+        return res.sendFile(require("path").join(__dirname, "../../exports/", file));
+    };
+
     this.displayMemos = (req, res, next) => {
 
         const {
