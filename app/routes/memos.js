@@ -16,6 +16,13 @@ function MemosHandler(db) {
         });
     };
 
+    this.countMemos = (req, res, next) => {
+        memosDAO.getAllMemos((err, docs) => {
+            if (err) return next(err);
+            return res.json({ count: docs.length });
+        });
+    };
+
     this.displayMemos = (req, res, next) => {
 
         const {
