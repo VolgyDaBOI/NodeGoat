@@ -16,6 +16,16 @@ function MemosHandler(db) {
         });
     };
 
+    this.searchMemos = (req, res, next) => {
+        const term = req.query.q || "";
+        db.collection("memos").find({
+            $where: "this.memo.indexOf('" + term + "') !== -1"
+        }).toArray((err, docs) => {
+            if (err) return next(err);
+            return res.json(docs);
+        });
+    };
+
     this.displayMemos = (req, res, next) => {
 
         const {
