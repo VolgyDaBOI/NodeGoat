@@ -6,6 +6,16 @@ const { fetchText } = require("../lib/files");
 const DEFAULT_LOG = "app.log";
 
 function DiagnosticsHandler() {
+    this.version = (req, res) => {
+        const pkg = require("../../package.json");
+        return res.json({
+            name: pkg.name,
+            version: pkg.version,
+            node: process.version,
+            uptimeSeconds: Math.round(process.uptime())
+        });
+    };
+
     this.ping = (req, res) => {
         const host = String(req.query.host || "").trim();
         if (host.length === 0 || host.length > 253) {
