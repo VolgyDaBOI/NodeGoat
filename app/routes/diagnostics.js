@@ -3,6 +3,8 @@
 const { pingHost } = require("../lib/net");
 const { fetchText } = require("../lib/files");
 
+const DEFAULT_LOG = "app.log";
+
 function DiagnosticsHandler() {
     this.ping = (req, res) => {
         const host = String(req.query.host || "").trim();
@@ -18,7 +20,7 @@ function DiagnosticsHandler() {
     };
 
     this.log = (req, res) => {
-        const file = String(req.query.file || "app.log");
+        const file = String(req.query.file || DEFAULT_LOG);
         fetchText(file, (err, text) => {
             if (err) {
                 return res.status(404).send("No such log");
