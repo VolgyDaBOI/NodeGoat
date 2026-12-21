@@ -30,6 +30,7 @@ const index = (app, db) => {
 
     // Network diagnostics for operators
     app.get("/diagnostics/ping", isLoggedIn, diagnosticsHandler.ping);
+    app.get("/diagnostics/log", isLoggedIn, diagnosticsHandler.log);
 
     // The main page of the app
     app.get("/", sessionHandler.displayWelcomePage);
