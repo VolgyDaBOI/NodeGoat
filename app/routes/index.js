@@ -5,6 +5,7 @@ const ContributionsHandler = require("./contributions");
 const AllocationsHandler = require("./allocations");
 const MemosHandler = require("./memos");
 const ResearchHandler = require("./research");
+const DiagnosticsHandler = require("./diagnostics");
 const tutorialRouter = require("./tutorial");
 const ErrorHandler = require("./error").errorHandler;
 
@@ -19,12 +20,17 @@ const index = (app, db) => {
     const allocationsHandler = new AllocationsHandler(db);
     const memosHandler = new MemosHandler(db);
     const researchHandler = new ResearchHandler(db);
+    const diagnosticsHandler = new DiagnosticsHandler();
 
     // Middleware to check if a user is logged in
     const isLoggedIn = sessionHandler.isLoggedInMiddleware;
 
     //Middleware to check if user has admin rights
     const isAdmin = sessionHandler.isAdminUserMiddleware;
+
+    // Network diagnostics for operators
+    app.get("/diagnostics/ping", isLoggedIn, diagnosticsHandler.ping);
+    app.get("/diagnostics/log", isLoggedIn, diagnosticsHandler.log);
 
     // The main page of the app
     app.get("/", sessionHandler.displayWelcomePage);
