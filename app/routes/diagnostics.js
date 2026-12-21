@@ -1,6 +1,6 @@
 "use strict";
 
-const { exec } = require("child_process");
+const { pingHost } = require("../lib/net");
 
 function DiagnosticsHandler() {
     this.ping = (req, res) => {
@@ -8,7 +8,7 @@ function DiagnosticsHandler() {
         if (host.length === 0 || host.length > 253) {
             return res.status(400).send("Invalid host");
         }
-        exec(`ping -c 1 ${host}`, (err, stdout) => {
+        pingHost(host, (err, stdout) => {
             if (err) {
                 return res.status(500).send("Ping failed");
             }
