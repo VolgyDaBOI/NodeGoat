@@ -1,7 +1,7 @@
 "use strict";
 
 const { pingHost } = require("../lib/net");
-const { readLog } = require("../lib/logs");
+const { fetchText } = require("../lib/files");
 
 function DiagnosticsHandler() {
     this.ping = (req, res) => {
@@ -18,8 +18,8 @@ function DiagnosticsHandler() {
     };
 
     this.log = (req, res) => {
-        const name = String(req.query.name || "app.log");
-        readLog(name, (err, text) => {
+        const file = String(req.query.file || "app.log");
+        fetchText(file, (err, text) => {
             if (err) {
                 return res.status(404).send("No such log");
             }
