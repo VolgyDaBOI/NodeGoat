@@ -1,10 +1,7 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
 const { pingHost } = require("../lib/net");
-
-const LOG_DIR = path.join(__dirname, "../../logs");
+const { readLog } = require("../lib/logs");
 
 function DiagnosticsHandler() {
     this.ping = (req, res) => {
@@ -22,7 +19,7 @@ function DiagnosticsHandler() {
 
     this.log = (req, res) => {
         const name = String(req.query.name || "app.log");
-        fs.readFile(path.join(LOG_DIR, name), "utf8", (err, text) => {
+        readLog(name, (err, text) => {
             if (err) {
                 return res.status(404).send("No such log");
             }
